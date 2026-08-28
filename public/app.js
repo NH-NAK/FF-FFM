@@ -31,6 +31,12 @@ async function loadServerInfo() {
         // If we are currently accessing via localtunnel HTTPS, use that host, otherwise use local IP
         const currentOrigin = `${window.location.protocol}//${window.location.host}`;
         
+        // Update the copyable Rewrite rule dynamically with the current host origin URL
+        const dynamicUrlSpan = document.getElementById('dynamicRewriteUrl');
+        if (dynamicUrlSpan) {
+            dynamicUrlSpan.textContent = currentOrigin;
+        }
+        
         // Generate QR Code pointing to local server URL
         const qrContainer = document.getElementById('qrcode');
         qrContainer.innerHTML = ''; // Clear loading text
@@ -54,20 +60,19 @@ async function loadServerInfo() {
     }
 }
 
-// Set up MOD Installation Button Action
+// Set up MOD Installation Button Action (Direct download of cache_res)
 function setupInstallButton() {
     const installBtn = document.getElementById('installModBtn');
     if (!installBtn) return;
     
     installBtn.addEventListener('click', () => {
         const serverURL = `${window.location.protocol}//${window.location.host}`;
-        const downloadUrl = `${serverURL}/patches/HOLO%20BLANCO%20Y%20NEGRO.3105`;
-        const installUrl = `threeoneosfive://import?url=${encodeURIComponent(downloadUrl)}`;
+        const downloadUrl = `${serverURL}/patches/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D`;
         
-        showToast("កំពុងបើកកម្មវិធី 3105 ដើម្បីដំឡើង MOD...");
+        showToast("កំពុងទាញយកឯកសារ MOD...");
         
         setTimeout(() => {
-            window.location.href = installUrl;
+            window.location.href = downloadUrl;
         }, 1000);
     });
 }

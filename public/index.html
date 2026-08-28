@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3105 iOS Patch Deployment Portal</title>
+    <title>iOS Game MOD Deployment Portal</title>
     <!-- Outfit Font from Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -19,7 +19,7 @@
         <!-- Header -->
         <header>
             <div class="logo">
-                <span class="neon-text">3105</span><span class="sub-text">DEPLOY</span>
+                <span class="neon-text">FREEFIRE</span><span class="sub-text">MOD</span>
             </div>
             <div class="server-status" id="serverStatus">
                 <span class="status-dot"></span> Server: Detecting...
@@ -30,8 +30,8 @@
         <main class="dashboard-grid">
             <section class="card qr-card main-mod-card">
                 <div class="card-header">
-                    <h2>តភ្ជាប់ និងដំឡើង MOD (Connect & Install)</h2>
-                    <p class="card-subtitle">ស្កែនកូដ QR ជាមួយ iPhone/iPad ឬចុចប៊ូតុងខាងក្រោមដើម្បីដំឡើង</p>
+                    <h2>ដំឡើងធនធានហ្គេម (Game Asset Deployment)</h2>
+                    <p class="card-subtitle">ស្កែនកូដ QR ដើម្បីបើកទំព័រនេះនៅលើទូរស័ព្ទ iPhone</p>
                 </div>
                 <div class="qr-container">
                     <div id="qrcode"></div>
@@ -42,16 +42,27 @@
                 </div>
                 
                 <div class="action-container" style="width: 100%; margin-top: 15px;">
-                    <button class="main-mod-btn" id="installModBtn">ដំឡើង MOD (INSTALL MOD)</button>
+                    <button class="main-mod-btn" id="installModBtn">ទាញយកឯកសារ MOD (DOWNLOAD MOD)</button>
+                </div>
+
+                <div class="method-section" style="width: 100%; text-align: left; margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <h3 style="font-size: 15px; color: var(--color-cyan); margin-bottom: 10px;">វិធីទី ១៖ ប្រើប្រាស់ Proxy (Shadowrocket/Loon)</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">ចម្លងច្បាប់ Rewrite ខាងក្រោមទៅដាក់ក្នុងប្រព័ន្ធស្ទាក់ចាប់ចរាចរណ៍៖</p>
+                    <div class="copy-box" style="background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); padding: 10px; border-radius: 8px; font-family: monospace; font-size: 10px; color: var(--text-main); word-break: break-all; margin-bottom: 15px;">
+                        ^https?:\/\/.*\/contentcache\/Compulsory\/ios\/gameassetbundles\/cache_res\.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D <span id="dynamicRewriteUrl">http://10.153.70.204:8000</span>/patches/cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D 302
+                    </div>
+                </div>
+
+                <div class="method-section" style="width: 100%; text-align: left; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <h3 style="font-size: 15px; color: var(--color-cyan); margin-bottom: 10px;">វិធីទី ២៖ ផ្ទេរឯកសារដោយដៃ (Filza / File Manager)</h3>
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">បន្ទាប់ពីទាញយករួច សូមចម្លងវាទៅដាក់ក្នុងថតហ្គេមខាងក្រោម៖</p>
+                    <div style="font-size: 12px; margin-bottom: 8px; line-height: 1.4;">
+                        <strong>Bundle ID:</strong> <code style="color: var(--color-cyan);">com.dts.freefireth</code><br>
+                        <strong>ថតឯកសារគោលដៅ:</strong> <code style="color: var(--color-cyan); font-size: 10px; word-break: break-all;">Documents/contentcache/Compulsory/ios/gameassetbundles/</code>
+                    </div>
                 </div>
                 
-                <div class="info-list" style="text-align: left; font-size: 13px; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 15px; width: 100%;">
-                    <div style="margin-bottom: 8px;"><strong>Bundle ID:</strong> <code style="color: var(--color-cyan);">com.dts.freefireth</code></div>
-                    <div style="margin-bottom: 8px;"><strong>Folder គោលដៅ:</strong> <code style="color: var(--color-cyan); font-size: 11px;">Documents/contentcache/Compulsory/ios/gameassetbundles/</code></div>
-                    <div><strong>ឯកសារធនធាន:</strong> <code style="color: var(--color-cyan); font-size: 11px;">cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D</code></div>
-                </div>
-                
-                <div class="wifi-note" style="margin-top: 5px;">
+                <div class="wifi-note" style="margin-top: 15px;">
                     <strong>កំណត់ចំណាំ៖</strong> ទូរស័ព្ទ និងកុំព្យូទ័រត្រូវតែភ្ជាប់បណ្តាញ Wi-Fi តែមួយ gng frfr!
                 </div>
             </section>
