@@ -1,0 +1,13 @@
+{
+  "name": "web-ff-taffiiix",
+  "version": "1.0.0",
+  "description": "Premium Web App for iOS .3105 patch deployment",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
