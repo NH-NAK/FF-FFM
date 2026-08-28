@@ -119,15 +119,11 @@ header {
 
 /* Dashboard Grid Layout */
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: 350px 1fr;
-    gap: 30px;
-}
-
-@media (max-width: 900px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
 }
 
 /* Premium Card Styles */
@@ -565,4 +561,44 @@ header {
     0% { transform: scale(1); }
     50% { transform: scale(1.1); filter: drop-shadow(0 0 8px var(--color-primary-glow)); }
     100% { transform: scale(1); }
+}
+
+@keyframes btn-glow {
+    0%, 100% { box-shadow: 0 8px 30px var(--color-primary-glow); }
+    50% { box-shadow: 0 12px 40px rgba(255, 51, 102, 0.6), 0 0 20px var(--color-secondary-glow); }
+}
+
+/* Simplified MOD Layout Styles */
+.main-mod-card {
+    max-width: 480px;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+}
+
+.main-mod-btn {
+    width: 100%;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border: none;
+    border-radius: 16px;
+    padding: 16px 24px;
+    color: var(--text-main);
+    font-family: var(--font-outfit);
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--transition-standard);
+    animation: btn-glow 3s infinite ease-in-out;
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+.main-mod-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.main-mod-btn:active {
+    transform: translateY(1px);
 }

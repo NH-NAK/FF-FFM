@@ -28,77 +28,34 @@
 
         <!-- Main Dashboard -->
         <main class="dashboard-grid">
-            <!-- Left Column: Server IP & QR Code -->
-            <section class="card qr-card">
+            <section class="card qr-card main-mod-card">
                 <div class="card-header">
-                    <h2>ការតភ្ជាប់ទូរស័ព្ទ (iOS Connection)</h2>
-                    <p class="card-subtitle">ស្កែនកូដ QR ជាមួយ iPhone/iPad ដើម្បីបើកទំព័រនេះ</p>
+                    <h2>តភ្ជាប់ និងដំឡើង MOD (Connect & Install)</h2>
+                    <p class="card-subtitle">ស្កែនកូដ QR ជាមួយ iPhone/iPad ឬចុចប៊ូតុងខាងក្រោមដើម្បីដំឡើង</p>
                 </div>
                 <div class="qr-container">
                     <div id="qrcode"></div>
                 </div>
                 <div class="ip-info">
                     <span class="ip-label">Server Local IP:</span>
-                    <code id="ipAddress">192.168.1.X</code>
+                    <code id="ipAddress">10.153.70.204:8000</code>
                 </div>
-                <div class="wifi-note">
+                
+                <div class="action-container" style="width: 100%; margin-top: 15px;">
+                    <button class="main-mod-btn" id="installModBtn">ដំឡើង MOD (INSTALL MOD)</button>
+                </div>
+                
+                <div class="info-list" style="text-align: left; font-size: 13px; color: var(--text-muted); line-height: 1.6; border-top: 1px solid var(--border-color); padding-top: 15px; width: 100%;">
+                    <div style="margin-bottom: 8px;"><strong>Bundle ID:</strong> <code style="color: var(--color-cyan);">com.dts.freefireth</code></div>
+                    <div style="margin-bottom: 8px;"><strong>Folder គោលដៅ:</strong> <code style="color: var(--color-cyan); font-size: 11px;">Documents/contentcache/Compulsory/ios/gameassetbundles/</code></div>
+                    <div><strong>ឯកសារធនធាន:</strong> <code style="color: var(--color-cyan); font-size: 11px;">cache_res.CfnFf59sr1SbsqQ6JqTKsEusjKs~3D</code></div>
+                </div>
+                
+                <div class="wifi-note" style="margin-top: 5px;">
                     <strong>កំណត់ចំណាំ៖</strong> ទូរស័ព្ទ និងកុំព្យូទ័រត្រូវតែភ្ជាប់បណ្តាញ Wi-Fi តែមួយ gng frfr!
                 </div>
             </section>
-
-            <!-- Right Column: Patches List & Upload -->
-            <div class="right-column">
-                <!-- Upload Area -->
-                <section class="card upload-card">
-                    <div class="card-header">
-                        <h2>បង្ហោះឯកសារបំណះ (Upload Patch)</h2>
-                        <p class="card-subtitle">បង្ហោះឯកសារ `.3105` ថ្មីចូលទៅកាន់ម៉ាស៊ីនមេ</p>
-                    </div>
-                    <div class="upload-dropzone" id="dropZone">
-                        <input type="file" id="fileInput" accept=".3105" hidden>
-                        <div class="upload-icon">✦</div>
-                        <p class="upload-text">អូសនិងទម្លាក់ឯកសារ `.3105` ទីនេះ ឬ <span class="highlight">ស្វែងរក</span></p>
-                        <p class="upload-limit">គាំទ្រឯកសារប្រភេទ .3105 និង cache_res</p>
-                    </div>
-                    <div class="progress-bar-container" id="progressContainer" style="display: none;">
-                        <div class="progress-bar" id="progressBar"></div>
-                    </div>
-                </section>
-
-                <!-- Patches List -->
-                <section class="card list-card">
-                    <div class="card-header">
-                        <h2>បញ្ជីឯកសារបំណះ (Available Patches)</h2>
-                        <p class="card-subtitle">បញ្ជីឯកសារ patch ទាំងអស់ដែលអាចប្រើបាន</p>
-                    </div>
-                    <div class="patches-grid" id="patchesGrid">
-                        <!-- Loading State -->
-                        <div class="loading-state">កំពុងអានទិន្នន័យពី Server...</div>
-                    </div>
-                </section>
-            </div>
         </main>
-    </div>
-
-    <!-- Edit Modal -->
-    <div id="editModal" class="modal-overlay" style="display: none;">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h3>កែសម្រួលគោលដៅបញ្ជូន (Edit Target ID)</h3>
-                <span class="close-modal" id="closeModal">&times;</span>
-            </div>
-            <div class="modal-body">
-                <input type="hidden" id="editFilename">
-                <div class="form-group">
-                    <label for="editPackageID">Package ID (Bundle Identifier):</label>
-                    <input type="text" id="editPackageID" placeholder="ឧ. com.dts.freefireth">
-                </div>
-                <div class="modal-actions">
-                    <button class="modal-btn cancel" id="cancelEdit">បោះបង់</button>
-                    <button class="modal-btn save" id="saveEdit">រក្សាទុក</button>
-                </div>
-            </div>
-        </div>
     </div>
 
     <!-- Notification Toast -->
