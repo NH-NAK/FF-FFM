@@ -1,3 +1,5 @@
 node_modules/
 .system_generated/
 *.log
+*.3105
+cache_res*
