@@ -8,6 +8,25 @@ const { execFile } = require('child_process');
 const app = express();
 const PORT = process.env.PORT || 8000;
 
+// Shadowrocket / Proxy subscription handler
+app.get('/', (req, res, next) => {
+    const ua = req.headers['user-agent'] || '';
+    const isProxyApp = ua.includes('Shadowrocket') || 
+                       ua.includes('Quantumult') || 
+                       ua.includes('Loon') || 
+                       ua.includes('Surge') || 
+                       ua.includes('Potatso');
+                       
+    if (isProxyApp) {
+        const host = req.headers.host || `${getLocalIP()}:${PORT}`;
+        const proxyNode = `http://${host}#FF_Local_Proxy`;
+        const base64Data = Buffer.from(proxyNode + '\n').toString('base64');
+        res.setHeader('Content-Type', 'text/plain');
+        return res.send(base64Data);
+    }
+    next();
+});
+
 // Serve static frontend files
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.json());
